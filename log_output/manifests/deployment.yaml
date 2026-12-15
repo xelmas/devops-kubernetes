@@ -14,4 +14,4 @@ spec:
     spec:
       containers:
         - name: logger
-          image: einsteinium1/log-output
+          image: einsteinium1/log-output:v1.7.1
