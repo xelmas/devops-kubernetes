@@ -106,3 +106,21 @@ Then apply both:
 ## Check that all works
 
 http://localhost:8082 shows the html page with a header "Todo App" as expected.
+
+# 1.8 Use Ingress
+
+At first I deleted the ingress.yaml from Log output to not interfere with this exercise. Inside the log_output folder: `kubectl delete -f manifests/ingress.yaml`.
+
+I also have removed the old NodePort service: `kubectl delete -f manifests/service.yaml`
+
+Then added new `ingress.yaml` file similar to log_output (exercise 1.7) and replaced `service.yaml` to use ClusterIP instead of NodePort.
+
+## Apply manifests
+
+`kubectl apply -f manifests/`
+
+## Check that all works
+
+`kubectl get svc,ing`
+
+http://localhost:8081 shows the html page with a header "Todo App" as expected.
