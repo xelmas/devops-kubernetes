@@ -91,3 +91,18 @@ get name: `kubectl get po`
 forward: `kubectl port-forward <name> 3003:3001`
 
 http://localhost:3003 shows the html page with a header "Todo App" as expected.
+
+# 1.6 NodePort Service
+
+First I deleted the cluster with `k3d cluster delete`.
+
+Then I created a new one: `k3d cluster create --port 8082:30080@agent:0 -p 8081:80@loadbalancer --agents 2`
+
+Then apply both:
+
+- `kubectl apply -f manifests/deployment.yaml`
+- `kubectl apply -f manifests/service.yaml`
+
+## Check that all works
+
+http://localhost:8082 shows the html page with a header "Todo App" as expected.
