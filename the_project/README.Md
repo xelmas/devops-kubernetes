@@ -7,7 +7,7 @@ The server can be started by commands:
 - using default port 3001: `npm start`
 - using speficied port: `PORT=<port_number> node index.js`
 
-# Create Kubernetes cluster and set context
+## Create Kubernetes cluster and set context
 
 First I removed the old cluster with command `k3d cluster delete`.
 
@@ -53,3 +53,41 @@ And then apply the deployment:
 `kubectl apply -f manifests/deployment.yaml`
 
 Checked that everything still works using commands under "Check logs".
+
+# 1.5 Port Forwarding
+
+First I checked if the cluster is running:
+`kubectl get nodes`
+
+it was not, so I started it using command `k3d cluster start`.
+
+Now `kubectl get nodes` shows the k3d cluster is Ready.
+
+## Update the app
+
+Added the GET request to send a response containing html page with a header "Todo App".
+
+## Build the new image
+
+Building the image again with the new tag:
+`docker build -t todo-app-server:v1.5 .`
+
+## Push to Hub
+
+1. `docker login`
+2. `docker tag todo-app-server:v1.5 einsteinium1/todo-app:v1.5`
+3. `docker push einsteinium1/todo-app:v1.5`
+
+## Apply the manifest
+
+And then apply the deployment:
+
+`kubectl apply -f manifests/deployment.yaml`
+
+## Check port-forward works
+
+get name: `kubectl get po`
+
+forward: `kubectl port-forward <name> 3003:3001`
+
+http://localhost:3003 shows the html page with a header "Todo App" as expected.
