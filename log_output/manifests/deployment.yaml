@@ -12,6 +12,17 @@ spec:
       labels:
         app: logger
     spec:
+      volumes:
+        - name: shared-log
+          emptyDir: {}
       containers:
-        - name: logger
-          image: einsteinium1/log-output:v1.7.1
+        - name: log-generator
+          image: einsteinium1/log-generator:v1.10
+          volumeMounts:
+            - name: shared-log
+              mountPath: /usr/src/app/files
+        - name: log-response
+          image: einsteinium1/log-response:v1.10
+          volumeMounts:
+            - name: shared-log
+              mountPath: /usr/src/app/files

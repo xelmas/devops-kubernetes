@@ -50,7 +50,7 @@ Building the image again with the new tag:
 ## Push to Hub
 
 1. `docker login`
-2. `docker tag log-output:v1.7 einsteinium1/log-output:v1.7.1`
+2. `docker tag log-output:v1.7.1 einsteinium1/log-output:v1.7.1`
 3. `docker push einsteinium1/log-output:v1.7.1`
 
 ### Note
@@ -74,3 +74,30 @@ The last one showed the logger Pod (logger-dep) was in `CrashLoopBackOff` so the
 `kubectl get svc, ing`
 
 Ingress is listening on port 80 and accessing localhost:8081 gives the timestamp and random string.
+
+# 1.10 Split the Log output application into two different containers within a single pod
+
+- Log_generator: creates a random string and writes timestamped lines to the shared file every five seconds.
+- log_response: express app that reads that file and returns it contents on GET request.
+
+## Build and push both images
+
+Log-generator:
+
+1. `docker build -t log-generator:v1.10 .`
+2. `docker tag log-generator:v1.10 einsteinium1/log-generator:v1.10`
+3. `docker push einsteinium1/log-generator:v1.10`
+
+Log-response:
+
+1. `docker build -t log-response:v1.10 .`
+2. `docker tag log-response:v1.10 einsteinium1/log-response:v1.10`
+3. `docker push einsteinium1/log-response:v1.10`
+
+## Apply manifests
+
+`kubectl apply -f manifests`
+
+## Check that all works
+
+Accessing localhost:8081 gives the timestamp and random string as plain text.
