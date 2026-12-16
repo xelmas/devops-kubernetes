@@ -124,3 +124,32 @@ Then added new `ingress.yaml` file similar to log_output (exercise 1.7) and repl
 `kubectl get svc,ing`
 
 http://localhost:8081 shows the html page with a header "Todo App" as expected.
+
+# 1.12 Adding picture
+
+Modified the app to fetch and save an image. Requests within 10 minutes get that cached image, the first request after expiry still receives the old image while the app saves a replacement and subsequent requests receive the replacemenet.
+
+Created a new PV for todo-app-claim:
+
+`docker exec k3d-k3s-default-agent-0 mkdir -p /tmp/todo-app`
+
+Added `persistent-deployment.yaml`, `persistentvolume.yaml` and `persistenvolumeclaim.yaml` for the project.
+
+Building the image and pushing to Hub:
+
+1. `docker build -t todo-app:v1.12.2 .`
+2. `docker tag todo-app:v1.12.2 einsteinium1/todo-app:v1.12.2`
+3. `docker push einsteinium1/todo-app:v1.12.2`
+
+At first I deleted the ingress.yaml from Log output to not interfere with this exercise. Inside the log_output folder: `kubectl delete -f manifests/ingress.yaml`.
+
+## Apply manifests
+
+`kubectl apply -f manifests/persistent-deployment.yaml`
+`kubectl apply -f manifests/persistentvolume.yaml`
+`kubectl apply -f manifests/persistentvolumeclaim.yaml`
+`kubectl apply -f manifests/ingress.yaml`
+
+## Check that all works
+
+http://localhost:8081 shows the html page with a header "Todo App" and a random picture that is refreshed after 10 minutes.
