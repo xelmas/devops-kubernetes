@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: logger-dep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logger
+  template:
+    metadata:
+      labels:
+        app: logger
+    spec:
+      volumes:
+        - name: shared-log
+          persistentVolumeClaim:
+            claimName: pingpong-claim
+      containers:
+        - name: log-generator
+          image: einsteinium1/log-generator:v1.10
+          volumeMounts:
+            - name: shared-log
+              mountPath: /usr/src/app/files
+        - name: log-response
+          image: einsteinium1/log-response:v1.11.1
+          volumeMounts:
+            - name: shared-log
+              mountPath: /usr/src/app/files

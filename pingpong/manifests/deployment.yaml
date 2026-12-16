@@ -12,6 +12,13 @@ spec:
       labels:
         app: pingpong
     spec:
+      volumes:
+        - name: shared-log
+          persistentVolumeClaim:
+            claimName: pingpong-claim
       containers:
         - name: pingpong
-          image: einsteinium1/pingpong:v1.9.1
+          image: einsteinium1/pingpong:v1.11
+          volumeMounts:
+            - name: shared-log
+              mountPath: /usr/src/app/files
