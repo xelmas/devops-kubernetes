@@ -1,6 +1,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
+  namespace: exercises
   name: pingpong-claim
 spec:
   storageClassName: pingpong-pv

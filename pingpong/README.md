@@ -110,3 +110,47 @@ Left pingpong claim in place for now because there is no separate log-file PVC, 
 - Accessing `localhost:8081/pingpong` returns pong 2.
 - Accessing `localhost:8081/pings` returns 2.
 - Accessing `localhost:8081/` gives the timestamp, random string and the ping pong count 2.
+
+# 2.3 Separate namespaces
+
+Release and recreate the pv:
+
+- `kubectl delete pvc pingpong-claim -n default`
+
+Deleting got stuck in "Terminating", because there were pods using it.
+
+Debugged and fixed:
+
+- `kubectl get deployments -A`
+- `kubectl scale deployment logger-dep -n default --replicas=0`
+- `kubectl scale deployment pingpong-dep -n default --replicas=0`
+
+ensure its deleted: `kubectl get pvc pingpong-claim -n default`
+
+and then delete old pv: `kubectl delete pv pingpong-pv`
+
+Update and apply manifests:
+
+Namespace `exercises` added to all yaml files other than `persistentvolume.yaml`
+
+- `kubectl apply -f log_output/manifests`
+- `kubectl apply -f pingpong/manifests`
+
+Now delete old deployments and services from default:
+
+- `kubectl delete deployment logger-dep pingpong-dep -n default`
+- `kubectl delete service logger-svc pingpong-svc -n default`
+
+## Check that all works
+
+Now logger-dep and pingpong-dep are under namespace `exercises`:
+
+`kubectl get pods -n exercises`
+
+Functionality test:
+
+- Accessing `localhost:8081/` gives the timestamp, random string and the ping pong count 0.
+- Accessing `localhost:8081/pingpong` returns pong 1.
+- Accessing `localhost:8081/pingpong` returns pong 2.
+- Accessing `localhost:8081/pings` returns 2.
+- Accessing `localhost:8081/` gives the timestamp, random string and the ping pong count 2.
