@@ -202,3 +202,27 @@ Apply manifests: `kubectl apply -f manifests`
 
 - `http://localhost:8081` shows the hardcoded todos at launch and new todo can be added using the button.
 - `http://localhost:8081/todos` shows the current todos.
+
+# 2.4 Separate namespace
+
+At first created the new namespace using command: `kubectl create namespace project`
+
+Stop old deployments so nothing is using the claim:
+`kubectl scale deployment todo-app-dep todo-backend-dep -n default --replicas=0`
+
+1. delete the old PVC: `kubectl delete pvc todo-app-claim -n default`
+2. and ensure its deleted: `kubectl get pvc todo-app-claim -n default`
+3. then then delete old pv: `kubectl delete pv todo-app-pv`
+
+Namespace `exercises` added to all yaml files other than `persistentvolume.yaml`.
+
+Apply manifests: `kubectl apply -f manifests`
+
+## Check that all works
+
+- `http://localhost:8081` shows the hardcoded todos at launch and new todo can be added using the button.
+- `http://localhost:8081/todos` shows the current todos.
+
+Now todo-app-dep and todo-backend-dep are under namespace `project`:
+
+`kubectl get pods -n project`
