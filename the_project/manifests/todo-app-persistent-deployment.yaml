@@ -12,9 +12,16 @@ spec:
       labels:
         app: todo-app
     spec:
+      volumes:
+        - name: todo-app-pv
+          persistentVolumeClaim:
+            claimName: todo-app-claim
       containers:
         - name: todo-app
-          image: einsteinium1/todo-app:v1.5
+          image: einsteinium1/todo-app:v2.2
           env:
             - name: PORT
               value: '3001'
+          volumeMounts:
+            - name: todo-app-pv
+              mountPath: /usr/src/app/files

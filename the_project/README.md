@@ -171,3 +171,34 @@ Update and apply manifest:
 ## Check that all works
 
 http://localhost:8081 shows the html page with a header "Todo App", a random picture, an input field and a button to add a new item, and the list of hardcoded items.
+
+# 2.2 Add todo-backend service
+
+Renamed previous `server` folder to `todo-app` that serves the frontend and created new `todo-backend` folder to handle the fetching and creating new todos.
+
+deleted the previous manifests: `kubectl delete -f the_project/manifests`
+
+Update and create manifests:
+
+- update `ingress.yaml` to include /todos.
+- renamed `persisten-deployment.yaml` to `todo-app-persistent-deployment.yaml`
+- renamed `service.yaml` to `todo-app-service.yaml`
+- create `todo-backend-service.yaml`
+- create `todo-backend-deployment.yaml`
+
+Build images and push to Hub
+
+1. `docker build -t todo-app:v2.2 .`
+2. `docker tag todo-app:v2.2 einsteinium1/todo-app:v2.2`
+3. `docker push einsteinium1/todo-app:v2.2`
+
+4. `docker build -t todo-backend:v2.2.2 .`
+5. `docker tag todo-backend:v2.2.1 einsteinium1/todo-backend:v2.2.2`
+6. `docker push einsteinium1/todo-backend:v2.2.2`
+
+Apply manifests: `kubectl apply -f manifests`
+
+## Check that all works
+
+- `http://localhost:8081` shows the hardcoded todos at launch and new todo can be added using the button.
+- `http://localhost:8081/todos` shows the current todos.

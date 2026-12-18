@@ -5,21 +5,6 @@ const path = require('path')
 
 app.use(express.static(path.join(__dirname, 'public')))
 
-let notes = [
-  {
-    id: '1',
-    content: 'Learn Kubernetes basics',
-  },
-  {
-    id: '2',
-    content: 'Deploy application to cluster',
-  },
-  {
-    id: '3',
-    content: 'Configure persistent volumes',
-  },
-]
-
 const PORT = process.env.PORT || 3001
 
 const cacheDir = '/usr/src/app/files'
@@ -27,26 +12,16 @@ const imagePath = path.join(cacheDir, 'image')
 const timePath = path.join(cacheDir, 'fetched-at')
 const cacheDuration = 10 * 60 * 1000
 
-app.get('/', (req, res) => {
-  const todoNotes = notes.map((note) => `<li>${note.content}</li>`).join('')
-
-  res.send(``)
-})
-
 const downloadAndCacheImage = async () => {
   const response = await fetch('https://picsum.photos/1200')
   if (!response.ok) throw new Error(`picsum returned ${response.status}`)
 
-  image = Buffer.from(await response.arrayBuffer())
+  const image = Buffer.from(await response.arrayBuffer())
   await fs.writeFile(imagePath, image)
   await fs.writeFile(timePath, String(Date.now()))
 
   return image
 }
-
-app.get('/api/notes', (req, res) => {
-  res.json(notes)
-})
 
 app.get('/image', async (req, res) => {
   try {

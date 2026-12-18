@@ -10,14 +10,16 @@
       <h1>Todo App</h1>
       <img src="/image" alt="Random picture" />
 
-      <form>
+      <form id="todo-form">
         <input
+          id="todo-input"
           type="text"
           name="add-todo"
           maxlength="140"
           placeholder="Enter a new todo (max 140 characters)"
+          required
         />
-        <button type="button">Send</button>
+        <button type="submit">Send</button>
       </form>
 
       <h2>Todos</h2>
