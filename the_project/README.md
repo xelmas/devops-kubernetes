@@ -153,3 +153,21 @@ At first I deleted the ingress.yaml from Log output to not interfere with this e
 ## Check that all works
 
 http://localhost:8081 shows the html page with a header "Todo App" and a random picture that is refreshed after 10 minutes.
+
+# 1.13 Add Functionalities
+
+Split the frontend code to separate Public folder that contains app.js, index.html and styles.css.
+
+Building the image and pushing to Hub:
+
+1. `docker build -t todo-app:v1.13 .`
+2. `docker tag todo-app:v1.13 einsteinium1/todo-app:v1.13`
+3. `docker push einsteinium1/todo-app:v1.13`
+
+Update and apply manifest:
+
+`kubectl apply -f manifests/persistent-deployment.yaml`
+
+## Check that all works
+
+http://localhost:8081 shows the html page with a header "Todo App", a random picture, an input field and a button to add a new item, and the list of hardcoded items.

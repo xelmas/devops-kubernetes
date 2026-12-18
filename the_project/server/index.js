@@ -3,6 +3,23 @@ const app = express()
 const fs = require('fs/promises')
 const path = require('path')
 
+app.use(express.static(path.join(__dirname, 'public')))
+
+let notes = [
+  {
+    id: '1',
+    content: 'Learn Kubernetes basics',
+  },
+  {
+    id: '2',
+    content: 'Deploy application to cluster',
+  },
+  {
+    id: '3',
+    content: 'Configure persistent volumes',
+  },
+]
+
 const PORT = process.env.PORT || 3001
 
 const cacheDir = '/usr/src/app/files'
@@ -11,26 +28,9 @@ const timePath = path.join(cacheDir, 'fetched-at')
 const cacheDuration = 10 * 60 * 1000
 
 app.get('/', (req, res) => {
-  res.send(`
-    <div style="
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 2rem;
-      text-align: center;
-      font-family: sans-serif;
-    ">
-      <h1>Todo App</h1>
-      <img 
-        src="/image"
-        alt="Random picture"
-        style="width: 400px; max-width: 90vw; height: 250px; object-fit: cover;"
-      >
-      <p>DevOps with Kubernetes 2026</p>
-      </div>
-  `)
+  const todoNotes = notes.map((note) => `<li>${note.content}</li>`).join('')
+
+  res.send(``)
 })
 
 const downloadAndCacheImage = async () => {
@@ -43,6 +43,10 @@ const downloadAndCacheImage = async () => {
 
   return image
 }
+
+app.get('/api/notes', (req, res) => {
+  res.json(notes)
+})
 
 app.get('/image', async (req, res) => {
   try {
