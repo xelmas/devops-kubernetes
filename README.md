@@ -21,3 +21,6 @@
 ### Chapter 3
 
 - [2.1](https://github.com/xelmas/devops-kubernetes/tree/2.1/pingpong)
+- [2.2](https://github.com/xelmas/devops-kubernetes/tree/2.2/the_project)
+- [2.3](https://github.com/xelmas/devops-kubernetes/tree/2.3/pingpong)
+- [2.4](https://github.com/xelmas/devops-kubernetes/tree/2.4/the_project)
